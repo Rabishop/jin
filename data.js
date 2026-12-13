@@ -96,8 +96,8 @@ window.MEMORIAL_DATA = {
                           },
                    "shasha":  {
                                   "id":  "shasha",
-                                  "name":  "沈莉莎",
-                                  "avatar":  "avatars/沈莉莎.jpg"
+                                  "name":  "沈丽莎",
+                                  "avatar":  "avatars/沈丽莎.jpg"
                               },
                    "jin_lu":  {
                                   "id":  "jin_lu",
@@ -459,8 +459,7 @@ window.MEMORIAL_DATA = {
                                            },
                                            {
                                                "parents":  [
-                                                               "jin_chunrong",
-                                                               "wei_wei"
+                                                               "jin_chunrong"
                                                            ],
                                                "children":  [
                                                                 "shasha"
@@ -1836,15 +1835,15 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
-                       "src":  "photos/沈莉莎/f1c35801bad078d918b694c437038ab5.jpg",
-                       "thumb":  "thumbs/沈莉莎/f1c35801bad078d918b694c437038ab5.jpg",
+                       "src":  "photos/沈丽莎/f1c35801bad078d918b694c437038ab5.jpg",
+                       "thumb":  "thumbs/沈丽莎/f1c35801bad078d918b694c437038ab5.jpg",
                        "people":  [
                                       "shasha"
                                   ]
                    },
                    {
-                       "src":  "photos/沈莉莎/shenlisha_01.jpg",
-                       "thumb":  "thumbs/沈莉莎/shenlisha_01.jpg",
+                       "src":  "photos/沈丽莎/shenlisha_01.jpg",
+                       "thumb":  "thumbs/沈丽莎/shenlisha_01.jpg",
                        "people":  [
                                       "shasha"
                                   ]
@@ -2011,5 +2010,5 @@ window.MEMORIAL_DATA = {
                                   ]
                    }
                ],
-    "version":  "20261213213750"
+    "version":  "20261213214156"
 };
