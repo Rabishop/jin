@@ -173,7 +173,12 @@ window.MEMORIAL_DATA = {
                                    "id":  "wei_wei",
                                    "name":  "魏威",
                                    "avatar":  ""
-                               }
+                               },
+                   "shasha_child":  {
+                                        "id":  "shasha_child",
+                                        "name":  "沈莉莎孩子",
+                                        "avatar":  ""
+                                    }
                },
     "familyTree":  {
                        "rows":  [
@@ -295,7 +300,18 @@ window.MEMORIAL_DATA = {
                                                                         ],
                                                             "children":  [
                                                                              {
-                                                                                 "id":  "shasha"
+                                                                                 "subtree":  {
+                                                                                                 "parents":  [
+                                                                                                                 {
+                                                                                                                     "id":  "shasha"
+                                                                                                                 }
+                                                                                                             ],
+                                                                                                 "children":  [
+                                                                                                                  {
+                                                                                                                      "id":  "shasha_child"
+                                                                                                                  }
+                                                                                                              ]
+                                                                                             }
                                                                              }
                                                                          ]
                                                         }
@@ -518,6 +534,14 @@ window.MEMORIAL_DATA = {
                                                            ],
                                                "children":  [
                                                                 "cai_boyu"
+                                                            ]
+                                           },
+                                           {
+                                               "parents":  [
+                                                               "shasha"
+                                                           ],
+                                               "children":  [
+                                                                "shasha_child"
                                                             ]
                                            }
                                        ]
@@ -1751,6 +1775,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/全家福/6630f31f6502fe858c61cb3963a7c5a5.jpg",
+                       "thumb":  "thumbs/全家福/6630f31f6502fe858c61cb3963a7c5a5.jpg",
+                       "people":  [
+                                      "family_group"
+                                  ]
+                   },
+                   {
                        "src":  "photos/全家福/71e0a04efbb4e54f5c0e966be6e7c538.jpg",
                        "thumb":  "thumbs/全家福/71e0a04efbb4e54f5c0e966be6e7c538.jpg",
                        "people":  [
@@ -2017,5 +2048,5 @@ window.MEMORIAL_DATA = {
                                   ]
                    }
                ],
-    "version":  "20261214010039"
+    "version":  "20261214010113"
 };
