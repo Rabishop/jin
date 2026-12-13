@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>永远怀念奶奶</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <!-- 封面与悼念主视觉 -->
+    <section class="hero" id="tribute">
+      <div class="container hero-inner">
+        <div class="hero-portrait-wrap">
+          <div class="portrait-frame">
+            <img id="hero-portrait" src="" alt="奶奶">
+          </div>
+        </div>
+        <div class="hero-text">
+          <p class="hero-eyebrow">永远的怀念</p>
+          <h1 class="hero-title" id="hero-name"></h1>
+          <p class="hero-dates" id="hero-dates"></p>
+          <div class="hero-divider"></div>
+          <p class="hero-bio" id="hero-bio"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 家族树 -->
+    <section class="tree-section" id="family-tree">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">家族树</h2>
+          <p class="section-desc">点击人物，查看留影</p>
+        </div>
+
+        <div class="tree-scroll-wrap">
+          <div class="tree-canvas" id="tree-canvas" aria-label="家族树">
+            <!-- 由 app.js 动态渲染 -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-text"></p>
+  </footer>
+
+  <!-- 人物照片弹窗（极简纯照片展示） -->
+  <div class="modal-backdrop hidden" id="person-modal" role="dialog" aria-modal="true" aria-labelledby="modal-person-name">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="person-modal-close" aria-label="关闭">&times;</button>
+      <div class="modal-person-head">
+        <img id="modal-person-avatar" class="modal-avatar" src="" alt="">
+        <div>
+          <h3 id="modal-person-name"></h3>
+          <p class="modal-person-sub" id="modal-person-sub"></p>
+        </div>
+      </div>
+      <div class="modal-photos-grid" id="modal-photos-grid"></div>
+    </div>
+  </div>
+
+  <!-- 纯净全屏大图查看器 -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="大图浏览">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="上一张">&#10094;</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="下一张">&#10095;</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
