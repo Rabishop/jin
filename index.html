@@ -2,10 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="robots" content="noindex, nofollow">
-  <title>永远怀念奶奶</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="纪念相册">
+  <meta name="description" content="永远怀念陈玉英 · 家庭纪念相册">
+  <title>纪念相册</title>
+  <link rel="stylesheet" href="styles.css?v=20261213193608">
 </head>
 <body>
   <main class="page">
@@ -32,19 +37,20 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">家族树</h2>
-          <p class="section-desc">点击人物，查看留影</p>
-        </div>
-
-        <div class="tree-scroll-wrap">
-          <div class="tree-canvas" id="tree-canvas" aria-label="家族树">
-            <!-- 由 app.js 动态渲染 -->
+          <p class="section-desc" id="tree-hint">点击人物，查看留影</p>
+          <div class="tree-actions-row">
+            <button type="button" class="family-photo-btn" id="open-family-photos-btn">查看全家福</button>
+          </div>
+          <div class="tree-mobile-controls" id="tree-mobile-controls">
+            <button type="button" class="tree-zoom-btn active" id="tree-zoom-normal">标准视图</button>
+            <button type="button" class="tree-zoom-btn" id="tree-zoom-fit">一屏全览</button>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
+        <div class="tree-scroll-wrap" id="tree-scroll-wrap">
+          <div class="tree-scale-box" id="tree-scale-box">
+            <div class="tree-canvas" id="tree-canvas" aria-label="家族树">
+              <!-- 由 app.js?v=20261213193608"site-footer">
     <p id="footer-text"></p>
   </footer>
 
@@ -74,7 +80,7 @@
     <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="下一张">&#10095;</button>
   </div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261213193608"></script>
+  <script src="app.js?v=20261213193608"></script>
 </body>
 </html>

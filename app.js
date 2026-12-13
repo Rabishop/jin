@@ -8,13 +8,22 @@
 
   let lightboxList = [];
   let lightboxIndex = 0;
+  let treeFitMode = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
 
   const el = {
     heroPortrait: document.getElementById("hero-portrait"),
     heroName: document.getElementById("hero-name"),
     heroDates: document.getElementById("hero-dates"),
     heroBio: document.getElementById("hero-bio"),
+    treeHint: document.getElementById("tree-hint"),
+    treeScrollWrap: document.getElementById("tree-scroll-wrap"),
+    treeScaleBox: document.getElementById("tree-scale-box"),
     treeCanvas: document.getElementById("tree-canvas"),
+    treeZoomNormal: document.getElementById("tree-zoom-normal"),
+    treeZoomFit: document.getElementById("tree-zoom-fit"),
+    openFamilyPhotosBtn: document.getElementById("open-family-photos-btn"),
     footerText: document.getElementById("footer-text"),
     personModal: document.getElementById("person-modal"),
     personModalClose: document.getElementById("person-modal-close"),
@@ -48,13 +57,21 @@
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
 
+  function withVersion(path) {
+    const encoded = encodeURI(path);
+    if (location.protocol.startsWith("http") && data.version && !encoded.startsWith("data:")) {
+      return `${encoded}?v=${encodeURIComponent(data.version)}`;
+    }
+    return encoded;
+  }
+
   function getAvatarSrc(person) {
-    return person.avatar ? encodeURI(person.avatar) : makeFallbackAvatar(person.name);
+    return person.avatar ? withVersion(person.avatar) : makeFallbackAvatar(person.name);
   }
 
   function renderHeroAndFooter() {
     document.title = data.siteTitle;
-    el.heroPortrait.src = data.honoree.portrait ? encodeURI(data.honoree.portrait) : makeFallbackAvatar(data.honoree.name);
+    el.heroPortrait.src = data.honoree.portrait ? withVersion(data.honoree.portrait) : makeFallbackAvatar(data.honoree.name);
     el.heroPortrait.alt = data.honoree.name;
     el.heroName.textContent = data.honoree.name;
     el.heroDates.textContent = data.honoree.dates;
@@ -136,8 +153,55 @@
       el.treeCanvas.appendChild(row);
     });
 
-    requestAnimationFrame(drawTreeConnectors);
-    window.addEventListener("resize", drawTreeConnectors);
+    requestAnimationFrame(() => {
+      drawTreeConnectors();
+      applyTreeScale(true);
+    });
+    window.addEventListener("resize", () => {
+      applyTreeScale(false);
+    });
+  }
+
+  function applyTreeScale(shouldCenter) {
+    if (!el.treeScrollWrap || !el.treeScaleBox) return;
+
+    // 先恢复 1:1 测量原始尺寸并绘制精准 SVG 连线
+    el.treeCanvas.style.transform = "";
+    el.treeCanvas.style.transformOrigin = "top left";
+    el.treeScaleBox.style.width = "";
+    el.treeScaleBox.style.height = "";
+
+    drawTreeConnectors();
+
+    const isMobile = window.innerWidth <= 820;
+    if (el.treeHint) {
+      el.treeHint.textContent = isMobile
+        ? (treeFitMode ? "点击人物查看留影，可切换标准视图放大" : "左右滑动查看家族树 · 点击人物查看留影")
+        : "点击人物，查看留影";
+    }
+
+    const naturalW = el.treeCanvas.scrollWidth;
+    const naturalH = el.treeCanvas.scrollHeight;
+    const wrapW = el.treeScrollWrap.clientWidth;
+
+    if (isMobile && treeFitMode && naturalW > wrapW && wrapW > 0) {
+      const scale = Math.max(0.24, (wrapW - 8) / naturalW);
+      el.treeCanvas.style.transform = `scale(${scale})`;
+      el.treeScaleBox.style.width = `${Math.ceil(naturalW * scale)}px`;
+      el.treeScaleBox.style.height = `${Math.ceil(naturalH * scale)}px`;
+      el.treeScrollWrap.scrollLeft = 0;
+    } else if (shouldCenter && isMobile && naturalW > wrapW) {
+      // 移动端默认将奶奶（陈玉英）居中显示
+      const honoreeNode = el.treeCanvas.querySelector('.person-node.is-honoree');
+      if (honoreeNode) {
+        const canvasRect = el.treeCanvas.getBoundingClientRect();
+        const nodeRect = honoreeNode.getBoundingClientRect();
+        const nodeCenterX = nodeRect.left - canvasRect.left + nodeRect.width / 2;
+        el.treeScrollWrap.scrollLeft = Math.max(0, nodeCenterX - wrapW / 2);
+      } else {
+        el.treeScrollWrap.scrollLeft = Math.max(0, (naturalW - wrapW) / 2);
+      }
+    }
   }
 
   function drawTreeConnectors() {
@@ -249,11 +313,23 @@
     if (!person) return;
 
     const photos = getPhotosByPerson(personId);
+    el.modalAvatar.classList.remove("hidden");
     el.modalAvatar.src = getAvatarSrc(person);
     el.modalAvatar.alt = person.name;
     el.modalName.textContent = person.name;
     el.modalSub.textContent = `共 ${photos.length} 张`;
+    renderModalPhotos(photos, person.name);
+  }
 
+  function openFamilyPhotosModal() {
+    const photos = getPhotosByPerson("family_group");
+    el.modalAvatar.classList.add("hidden");
+    el.modalName.textContent = "全家福";
+    el.modalSub.textContent = `共 ${photos.length} 张`;
+    renderModalPhotos(photos, "全家福");
+  }
+
+  function renderModalPhotos(photos, altLabel) {
     el.modalPhotosGrid.innerHTML = "";
     if (photos.length === 0) {
       el.modalPhotosGrid.innerHTML = `<div class="empty-state">暂未收录照片</div>`;
@@ -262,7 +338,7 @@
         const tile = document.createElement("button");
         tile.type = "button";
         tile.className = "photo-tile";
-        tile.innerHTML = `<img src="${encodeURI(photo.src)}" alt="${escapeHtml(person.name)}" loading="lazy">`;
+        tile.innerHTML = `<img src="${withVersion(photo.src)}" alt="${escapeHtml(altLabel)}" loading="lazy">`;
         tile.addEventListener("click", () => openLightbox(photos, idx));
         el.modalPhotosGrid.appendChild(tile);
       });
@@ -290,7 +366,7 @@
   function updateLightbox() {
     const photo = lightboxList[lightboxIndex];
     if (!photo) return;
-    el.lightboxImg.src = encodeURI(photo.src);
+    el.lightboxImg.src = withVersion(photo.src);
     el.lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxList.length}`;
     const single = lightboxList.length <= 1;
     el.lightboxPrev.classList.toggle("hidden", single);
@@ -331,6 +407,42 @@
       if (e.key === "Escape") closePersonModal();
     }
   });
+
+  if (el.openFamilyPhotosBtn) {
+    el.openFamilyPhotosBtn.addEventListener("click", openFamilyPhotosModal);
+  }
+
+  if (el.treeZoomNormal && el.treeZoomFit) {
+    el.treeZoomNormal.addEventListener("click", () => {
+      treeFitMode = false;
+      el.treeZoomNormal.classList.add("active");
+      el.treeZoomFit.classList.remove("active");
+      applyTreeScale(true);
+    });
+    el.treeZoomFit.addEventListener("click", () => {
+      treeFitMode = true;
+      el.treeZoomFit.classList.add("active");
+      el.treeZoomNormal.classList.remove("active");
+      applyTreeScale(false);
+    });
+  }
+
+  // 手机端大图灯箱左右滑动切图
+  el.lightbox.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  el.lightbox.addEventListener("touchend", (e) => {
+    if (e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      stepLightbox(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
 
   renderHeroAndFooter();
   renderFamilyTree();

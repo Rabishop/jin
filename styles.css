@@ -43,6 +43,8 @@ img {
 button {
   font-family: inherit;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hidden {
@@ -145,7 +147,7 @@ button {
 }
 
 .tree-section .container {
-  max-width: 1380px;
+  max-width: 1480px;
 }
 
 .section-head {
@@ -169,10 +171,65 @@ button {
   color: var(--text-light);
 }
 
+.tree-actions-row {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.family-photo-btn {
+  padding: 8px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.family-photo-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.tree-mobile-controls {
+  display: none;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tree-zoom-btn {
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  transition: all 0.2s ease;
+}
+
+.tree-zoom-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .tree-scroll-wrap {
   overflow-x: auto;
   padding: 8px 4px 16px;
   -webkit-overflow-scrolling: touch;
+}
+
+.tree-scale-box {
+  position: relative;
+  margin: 0 auto;
 }
 
 .tree-canvas {
@@ -181,7 +238,7 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 54px;
-  min-width: 1220px;
+  min-width: 1360px;
   padding: 36px 16px 16px;
 }
 
@@ -201,7 +258,7 @@ button {
   justify-content: center;
   align-items: flex-start;
   flex-wrap: nowrap;
-  gap: 28px;
+  gap: 24px;
 }
 
 .tree-subtree {
@@ -224,8 +281,8 @@ button {
 }
 
 .person-node {
-  width: 98px;
-  padding: 13px 8px 11px;
+  width: 94px;
+  padding: 13px 6px 11px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -491,30 +548,99 @@ button {
    移动端适配
    ========================================================= */
 @media (max-width: 820px) {
+  .container {
+    padding: 0 16px;
+  }
+
   .hero {
-    padding: 40px 0 48px;
+    padding: 32px 0 36px;
   }
 
   .hero-inner {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 20px;
     text-align: center;
   }
 
   .portrait-frame {
-    width: 210px;
+    width: 176px;
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    margin-bottom: 4px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-dates {
+    font-size: 0.9rem;
+    margin-top: 6px;
   }
 
   .hero-divider {
-    margin: 18px auto;
+    margin: 14px auto;
+  }
+
+  .hero-bio {
+    font-size: 0.95rem;
+    line-height: 1.75;
   }
 
   .tree-section {
-    padding: 24px 0 52px;
+    padding: 20px 0 44px;
+  }
+
+  .section-head {
+    margin-bottom: 20px;
+  }
+
+  .tree-mobile-controls {
+    display: flex;
+  }
+
+  .tree-scroll-wrap {
+    padding: 4px 0 12px;
+  }
+
+  .person-node:active {
+    transform: scale(0.97);
+    border-color: var(--accent);
+  }
+
+  .modal-backdrop {
+    padding: 12px 10px;
+    align-items: flex-end;
   }
 
   .modal-dialog {
-    padding: 20px;
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    max-height: 88vh;
+    border-radius: 20px 20px 14px 14px;
+  }
+
+  .modal-person-head {
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+
+  .modal-avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .modal-person-head h3 {
+    font-size: 1.15rem;
+  }
+
+  .modal-close {
+    width: 38px;
+    height: 38px;
+    font-size: 1.5rem;
   }
 
   .modal-photos-grid {
@@ -523,14 +649,37 @@ button {
   }
 
   .lightbox {
-    padding: 16px;
+    padding: 16px 12px;
+  }
+
+  .lightbox-stage {
+    max-width: 96vw;
+  }
+
+  .lightbox-stage img {
+    max-height: 76vh;
+  }
+
+  .lightbox-close {
+    top: max(14px, env(safe-area-inset-top, 14px));
+    right: 14px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    width: 38px;
+    height: 38px;
+    font-size: 1.25rem;
+    background: rgba(255, 255, 255, 0.16);
   }
 
   .lightbox-prev {
-    left: 10px;
+    left: 8px;
   }
 
   .lightbox-next {
-    right: 10px;
+    right: 8px;
   }
 }
