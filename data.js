@@ -191,10 +191,10 @@ window.MEMORIAL_DATA = {
                                             "id":  "second_grandpa"
                                         },
                                         {
-                                            "id":  "jin_muqing"
+                                            "id":  "third_grandma"
                                         },
                                         {
-                                            "id":  "third_grandma"
+                                            "id":  "jin_muqing"
                                         }
                                     ],
                                     [
@@ -360,8 +360,8 @@ window.MEMORIAL_DATA = {
                                             [
                                                 "grandpa",
                                                 "second_grandpa",
-                                                "jin_muqing",
-                                                "third_grandma"
+                                                "third_grandma",
+                                                "jin_muqing"
                                             ]
                                         ],
                        "couples":  [
@@ -708,6 +708,13 @@ window.MEMORIAL_DATA = {
                    {
                        "src":  "photos/陈玉英/71c19206787b06601386c6cda9c91613.jpg",
                        "thumb":  "thumbs/陈玉英/71c19206787b06601386c6cda9c91613.jpg",
+                       "people":  [
+                                      "grandma"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/陈玉英/929893efdca9f4ca426b543ba02e4130.jpg",
+                       "thumb":  "thumbs/陈玉英/929893efdca9f4ca426b543ba02e4130.jpg",
                        "people":  [
                                       "grandma"
                                   ]
@@ -2010,5 +2017,5 @@ window.MEMORIAL_DATA = {
                                   ]
                    }
                ],
-    "version":  "20261213214237"
+    "version":  "20261214010001"
 };
