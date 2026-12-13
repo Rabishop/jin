@@ -491,8 +491,22 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/蔡博宇/61f6c34ca37e31e0fe5fcfc78be58d5e.jpg",
+                       "thumb":  "thumbs/蔡博宇/61f6c34ca37e31e0fe5fcfc78be58d5e.jpg",
+                       "people":  [
+                                      "cai_boyu"
+                                  ]
+                   },
+                   {
                        "src":  "photos/蔡博宇/b14fa3da5c4b197fcce6b455e86519dc.jpg",
                        "thumb":  "thumbs/蔡博宇/b14fa3da5c4b197fcce6b455e86519dc.jpg",
+                       "people":  [
+                                      "cai_boyu"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/蔡博宇/d7062d76b53f3644910f9493d2b91248.jpg",
+                       "thumb":  "thumbs/蔡博宇/d7062d76b53f3644910f9493d2b91248.jpg",
                        "people":  [
                                       "cai_boyu"
                                   ]
@@ -824,6 +838,13 @@ window.MEMORIAL_DATA = {
                    {
                        "src":  "photos/陈钰/a76bef1aaadc5b72777fb6adc545e518.jpg",
                        "thumb":  "thumbs/陈钰/a76bef1aaadc5b72777fb6adc545e518.jpg",
+                       "people":  [
+                                      "chen_yu"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/陈钰/d7062d76b53f3644910f9493d2b91248.jpg",
+                       "thumb":  "thumbs/陈钰/d7062d76b53f3644910f9493d2b91248.jpg",
                        "people":  [
                                       "chen_yu"
                                   ]
@@ -1921,5 +1942,5 @@ window.MEMORIAL_DATA = {
                                   ]
                    }
                ],
-    "version":  "20261213211129"
+    "version":  "20261213211549"
 };
