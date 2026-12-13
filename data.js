@@ -96,8 +96,8 @@ window.MEMORIAL_DATA = {
                           },
                    "shasha":  {
                                   "id":  "shasha",
-                                  "name":  "莎莎",
-                                  "avatar":  ""
+                                  "name":  "沈莉莎",
+                                  "avatar":  "avatars/沈莉莎.jpg"
                               },
                    "jin_lu":  {
                                   "id":  "jin_lu",
@@ -153,7 +153,12 @@ window.MEMORIAL_DATA = {
                                    "id":  "chen_yu",
                                    "name":  "陈钰",
                                    "avatar":  "avatars/陈钰.jpg"
-                               }
+                               },
+                   "cai_boyu":  {
+                                    "id":  "cai_boyu",
+                                    "name":  "蔡博宇",
+                                    "avatar":  "avatars/蔡博宇.jpg"
+                                }
                },
     "familyTree":  {
                        "rows":  [
@@ -204,7 +209,18 @@ window.MEMORIAL_DATA = {
                                                                                              }
                                                                              },
                                                                              {
-                                                                                 "id":  "chen_yu"
+                                                                                 "subtree":  {
+                                                                                                 "parents":  [
+                                                                                                                 {
+                                                                                                                     "id":  "chen_yu"
+                                                                                                                 }
+                                                                                                             ],
+                                                                                                 "children":  [
+                                                                                                                  {
+                                                                                                                      "id":  "cai_boyu"
+                                                                                                                  }
+                                                                                                              ]
+                                                                                             }
                                                                              }
                                                                          ]
                                                         }
@@ -455,10 +471,39 @@ window.MEMORIAL_DATA = {
                                                "children":  [
                                                                 "xiao_tangtang"
                                                             ]
+                                           },
+                                           {
+                                               "parents":  [
+                                                               "chen_yu"
+                                                           ],
+                                               "children":  [
+                                                                "cai_boyu"
+                                                            ]
                                            }
                                        ]
                    },
     "photos":  [
+                   {
+                       "src":  "photos/蔡博宇/4dccd523c466a40229ad782beed3ecc0.jpg",
+                       "thumb":  "thumbs/蔡博宇/4dccd523c466a40229ad782beed3ecc0.jpg",
+                       "people":  [
+                                      "cai_boyu"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/蔡博宇/b14fa3da5c4b197fcce6b455e86519dc.jpg",
+                       "thumb":  "thumbs/蔡博宇/b14fa3da5c4b197fcce6b455e86519dc.jpg",
+                       "people":  [
+                                      "cai_boyu"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/蔡博宇/fd70ba37e3ebe8851c75f364e0fccff3.jpg",
+                       "thumb":  "thumbs/蔡博宇/fd70ba37e3ebe8851c75f364e0fccff3.jpg",
+                       "people":  [
+                                      "cai_boyu"
+                                  ]
+                   },
                    {
                        "src":  "photos/陈俊赫/2ca7a266a3986f439a5e0fb0b585cc84.jpg",
                        "thumb":  "thumbs/陈俊赫/2ca7a266a3986f439a5e0fb0b585cc84.jpg",
@@ -721,8 +766,29 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/陈钰/3380ef2ce2e6e901c0617b449655894a.jpg",
+                       "thumb":  "thumbs/陈钰/3380ef2ce2e6e901c0617b449655894a.jpg",
+                       "people":  [
+                                      "chen_yu"
+                                  ]
+                   },
+                   {
                        "src":  "photos/陈钰/4318964b7568d07fd55a1596bb1dbb87.jpg",
                        "thumb":  "thumbs/陈钰/4318964b7568d07fd55a1596bb1dbb87.jpg",
+                       "people":  [
+                                      "chen_yu"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/陈钰/4dccd523c466a40229ad782beed3ecc0.jpg",
+                       "thumb":  "thumbs/陈钰/4dccd523c466a40229ad782beed3ecc0.jpg",
+                       "people":  [
+                                      "chen_yu"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/陈钰/5ec8e4eb50152e465db3018d94eb7790.jpg",
+                       "thumb":  "thumbs/陈钰/5ec8e4eb50152e465db3018d94eb7790.jpg",
                        "people":  [
                                       "chen_yu"
                                   ]
@@ -770,10 +836,24 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/陈钰/f1c35801bad078d918b694c437038ab5.jpg",
+                       "thumb":  "thumbs/陈钰/f1c35801bad078d918b694c437038ab5.jpg",
+                       "people":  [
+                                      "chen_yu"
+                                  ]
+                   },
+                   {
                        "src":  "photos/陈钰/fbb8f8e3a1c1531554c3d71886ed53c8.jpg",
                        "thumb":  "thumbs/陈钰/fbb8f8e3a1c1531554c3d71886ed53c8.jpg",
                        "people":  [
                                       "chen_yu"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/金春荣/06be73d6a0c9914fa4e2696c689d1b62.jpg",
+                       "thumb":  "thumbs/金春荣/06be73d6a0c9914fa4e2696c689d1b62.jpg",
+                       "people":  [
+                                      "jin_chunrong"
                                   ]
                    },
                    {
@@ -798,8 +878,29 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/金春荣/2b9f2e2042e424d7b64e1103ebda3929.jpg",
+                       "thumb":  "thumbs/金春荣/2b9f2e2042e424d7b64e1103ebda3929.jpg",
+                       "people":  [
+                                      "jin_chunrong"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/金春荣/3380ef2ce2e6e901c0617b449655894a.jpg",
+                       "thumb":  "thumbs/金春荣/3380ef2ce2e6e901c0617b449655894a.jpg",
+                       "people":  [
+                                      "jin_chunrong"
+                                  ]
+                   },
+                   {
                        "src":  "photos/金春荣/4318964b7568d07fd55a1596bb1dbb87.jpg",
                        "thumb":  "thumbs/金春荣/4318964b7568d07fd55a1596bb1dbb87.jpg",
+                       "people":  [
+                                      "jin_chunrong"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/金春荣/4dccd523c466a40229ad782beed3ecc0.jpg",
+                       "thumb":  "thumbs/金春荣/4dccd523c466a40229ad782beed3ecc0.jpg",
                        "people":  [
                                       "jin_chunrong"
                                   ]
@@ -814,6 +915,13 @@ window.MEMORIAL_DATA = {
                    {
                        "src":  "photos/金春荣/adad6601197a6db9e8313a4add3b9912.jpg",
                        "thumb":  "thumbs/金春荣/adad6601197a6db9e8313a4add3b9912.jpg",
+                       "people":  [
+                                      "jin_chunrong"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/金春荣/f1c35801bad078d918b694c437038ab5.jpg",
+                       "thumb":  "thumbs/金春荣/f1c35801bad078d918b694c437038ab5.jpg",
                        "people":  [
                                       "jin_chunrong"
                                   ]
@@ -959,6 +1067,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/金腊荣/06be73d6a0c9914fa4e2696c689d1b62.jpg",
+                       "thumb":  "thumbs/金腊荣/06be73d6a0c9914fa4e2696c689d1b62.jpg",
+                       "people":  [
+                                      "jin_larong"
+                                  ]
+                   },
+                   {
                        "src":  "photos/金腊荣/0be30737b01191678a5ac0c3ab55cada.jpg",
                        "thumb":  "thumbs/金腊荣/0be30737b01191678a5ac0c3ab55cada.jpg",
                        "people":  [
@@ -987,6 +1102,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/金腊荣/2b9f2e2042e424d7b64e1103ebda3929.jpg",
+                       "thumb":  "thumbs/金腊荣/2b9f2e2042e424d7b64e1103ebda3929.jpg",
+                       "people":  [
+                                      "jin_larong"
+                                  ]
+                   },
+                   {
                        "src":  "photos/金腊荣/2e06dd575d28830736771c1eca3ea0b9.jpg",
                        "thumb":  "thumbs/金腊荣/2e06dd575d28830736771c1eca3ea0b9.jpg",
                        "people":  [
@@ -994,8 +1116,22 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/金腊荣/3380ef2ce2e6e901c0617b449655894a.jpg",
+                       "thumb":  "thumbs/金腊荣/3380ef2ce2e6e901c0617b449655894a.jpg",
+                       "people":  [
+                                      "jin_larong"
+                                  ]
+                   },
+                   {
                        "src":  "photos/金腊荣/3651718c56e57bb59e02e74cb7a4e760.jpg",
                        "thumb":  "thumbs/金腊荣/3651718c56e57bb59e02e74cb7a4e760.jpg",
+                       "people":  [
+                                      "jin_larong"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/金腊荣/388757256c525f1f53c4216e0f0b58ff.jpg",
+                       "thumb":  "thumbs/金腊荣/388757256c525f1f53c4216e0f0b58ff.jpg",
                        "people":  [
                                       "jin_larong"
                                   ]
@@ -1022,8 +1158,29 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/金腊荣/4dccd523c466a40229ad782beed3ecc0.jpg",
+                       "thumb":  "thumbs/金腊荣/4dccd523c466a40229ad782beed3ecc0.jpg",
+                       "people":  [
+                                      "jin_larong"
+                                  ]
+                   },
+                   {
                        "src":  "photos/金腊荣/53c35ad4def8714bc258062a65e8c13f.jpg",
                        "thumb":  "thumbs/金腊荣/53c35ad4def8714bc258062a65e8c13f.jpg",
+                       "people":  [
+                                      "jin_larong"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/金腊荣/55bc593da9813c5a8c3cac1ca629b12c.jpg",
+                       "thumb":  "thumbs/金腊荣/55bc593da9813c5a8c3cac1ca629b12c.jpg",
+                       "people":  [
+                                      "jin_larong"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/金腊荣/5ec8e4eb50152e465db3018d94eb7790.jpg",
+                       "thumb":  "thumbs/金腊荣/5ec8e4eb50152e465db3018d94eb7790.jpg",
                        "people":  [
                                       "jin_larong"
                                   ]
@@ -1085,6 +1242,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/金腊荣/b14fa3da5c4b197fcce6b455e86519dc.jpg",
+                       "thumb":  "thumbs/金腊荣/b14fa3da5c4b197fcce6b455e86519dc.jpg",
+                       "people":  [
+                                      "jin_larong"
+                                  ]
+                   },
+                   {
                        "src":  "photos/金腊荣/b5ed5344d4a49daa9188ec502d2901c8.jpg",
                        "thumb":  "thumbs/金腊荣/b5ed5344d4a49daa9188ec502d2901c8.jpg",
                        "people":  [
@@ -1115,6 +1279,13 @@ window.MEMORIAL_DATA = {
                    {
                        "src":  "photos/金腊荣/ee8d61bb7f6b9649686d1845241f8478.jpg",
                        "thumb":  "thumbs/金腊荣/ee8d61bb7f6b9649686d1845241f8478.jpg",
+                       "people":  [
+                                      "jin_larong"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/金腊荣/f1c35801bad078d918b694c437038ab5.jpg",
+                       "thumb":  "thumbs/金腊荣/f1c35801bad078d918b694c437038ab5.jpg",
                        "people":  [
                                       "jin_larong"
                                   ]
@@ -1491,6 +1662,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/全家福/71e0a04efbb4e54f5c0e966be6e7c538.jpg",
+                       "thumb":  "thumbs/全家福/71e0a04efbb4e54f5c0e966be6e7c538.jpg",
+                       "people":  [
+                                      "family_group"
+                                  ]
+                   },
+                   {
                        "src":  "photos/全家福/7ed3be3bfa296e9ae95ecdd0d18e612d.jpg",
                        "thumb":  "thumbs/全家福/7ed3be3bfa296e9ae95ecdd0d18e612d.jpg",
                        "people":  [
@@ -1568,6 +1746,27 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/沈莉莎/f1c35801bad078d918b694c437038ab5.jpg",
+                       "thumb":  "thumbs/沈莉莎/f1c35801bad078d918b694c437038ab5.jpg",
+                       "people":  [
+                                      "shasha"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/沈莉莎/shenlisha_01.jpg",
+                       "thumb":  "thumbs/沈莉莎/shenlisha_01.jpg",
+                       "people":  [
+                                      "shasha"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/宋建群/06be73d6a0c9914fa4e2696c689d1b62.jpg",
+                       "thumb":  "thumbs/宋建群/06be73d6a0c9914fa4e2696c689d1b62.jpg",
+                       "people":  [
+                                      "song_jianqun"
+                                  ]
+                   },
+                   {
                        "src":  "photos/宋建群/0be30737b01191678a5ac0c3ab55cada.jpg",
                        "thumb":  "thumbs/宋建群/0be30737b01191678a5ac0c3ab55cada.jpg",
                        "people":  [
@@ -1589,8 +1788,29 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/宋建群/2b9f2e2042e424d7b64e1103ebda3929.jpg",
+                       "thumb":  "thumbs/宋建群/2b9f2e2042e424d7b64e1103ebda3929.jpg",
+                       "people":  [
+                                      "song_jianqun"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/宋建群/3380ef2ce2e6e901c0617b449655894a.jpg",
+                       "thumb":  "thumbs/宋建群/3380ef2ce2e6e901c0617b449655894a.jpg",
+                       "people":  [
+                                      "song_jianqun"
+                                  ]
+                   },
+                   {
                        "src":  "photos/宋建群/420254b5811d8448ead4153e342e3319.jpg",
                        "thumb":  "thumbs/宋建群/420254b5811d8448ead4153e342e3319.jpg",
+                       "people":  [
+                                      "song_jianqun"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/宋建群/4dccd523c466a40229ad782beed3ecc0.jpg",
+                       "thumb":  "thumbs/宋建群/4dccd523c466a40229ad782beed3ecc0.jpg",
                        "people":  [
                                       "song_jianqun"
                                   ]
@@ -1612,6 +1832,13 @@ window.MEMORIAL_DATA = {
                    {
                        "src":  "photos/宋建群/ceffaf4cdd546b3c00940e5657bdfd06.jpg",
                        "thumb":  "thumbs/宋建群/ceffaf4cdd546b3c00940e5657bdfd06.jpg",
+                       "people":  [
+                                      "song_jianqun"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/宋建群/f1c35801bad078d918b694c437038ab5.jpg",
+                       "thumb":  "thumbs/宋建群/f1c35801bad078d918b694c437038ab5.jpg",
                        "people":  [
                                       "song_jianqun"
                                   ]
@@ -1694,5 +1921,5 @@ window.MEMORIAL_DATA = {
                                   ]
                    }
                ],
-    "version":  "20261213200837"
+    "version":  "20261213211129"
 };
