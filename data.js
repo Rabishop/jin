@@ -163,7 +163,17 @@ window.MEMORIAL_DATA = {
                                   "id":  "luo_yi",
                                   "name":  "罗艺",
                                   "avatar":  "avatars/罗艺.jpg"
-                              }
+                              },
+                   "chen_shigang":  {
+                                        "id":  "chen_shigang",
+                                        "name":  "陈士刚",
+                                        "avatar":  ""
+                                    },
+                   "wei_wei":  {
+                                   "id":  "wei_wei",
+                                   "name":  "魏威",
+                                   "avatar":  ""
+                               }
                },
     "familyTree":  {
                        "rows":  [
@@ -193,6 +203,9 @@ window.MEMORIAL_DATA = {
                                                             "parents":  [
                                                                             {
                                                                                 "id":  "jin_larong"
+                                                                            },
+                                                                            {
+                                                                                "id":  "chen_shigang"
                                                                             }
                                                                         ],
                                                             "children":  [
@@ -275,6 +288,9 @@ window.MEMORIAL_DATA = {
                                                             "parents":  [
                                                                             {
                                                                                 "id":  "jin_chunrong"
+                                                                            },
+                                                                            {
+                                                                                "id":  "wei_wei"
                                                                             }
                                                                         ],
                                                             "children":  [
@@ -388,6 +404,16 @@ window.MEMORIAL_DATA = {
                                            "a":  "jin_wei",
                                            "b":  "luo_yi",
                                            "style":  "solid"
+                                       },
+                                       {
+                                           "a":  "jin_larong",
+                                           "b":  "chen_shigang",
+                                           "style":  "solid"
+                                       },
+                                       {
+                                           "a":  "jin_chunrong",
+                                           "b":  "wei_wei",
+                                           "style":  "solid"
                                        }
                                    ],
                        "parentLinks":  [
@@ -406,7 +432,8 @@ window.MEMORIAL_DATA = {
                                            },
                                            {
                                                "parents":  [
-                                                               "jin_larong"
+                                                               "jin_larong",
+                                                               "chen_shigang"
                                                            ],
                                                "children":  [
                                                                 "chen_xin",
@@ -432,7 +459,8 @@ window.MEMORIAL_DATA = {
                                            },
                                            {
                                                "parents":  [
-                                                               "jin_chunrong"
+                                                               "jin_chunrong",
+                                                               "wei_wei"
                                                            ],
                                                "children":  [
                                                                 "shasha"
@@ -1640,6 +1668,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/罗艺/9d52ba5584d3e179a03577ab006c3742.jpg",
+                       "thumb":  "thumbs/罗艺/9d52ba5584d3e179a03577ab006c3742.jpg",
+                       "people":  [
+                                      "luo_yi"
+                                  ]
+                   },
+                   {
                        "src":  "photos/罗艺/mmexport1759671750291.jpg",
                        "thumb":  "thumbs/罗艺/mmexport1759671750291.jpg",
                        "people":  [
@@ -1976,5 +2011,5 @@ window.MEMORIAL_DATA = {
                                   ]
                    }
                ],
-    "version":  "20261213213309"
+    "version":  "20261213213750"
 };
