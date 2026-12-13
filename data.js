@@ -36,7 +36,7 @@ window.MEMORIAL_DATA = {
                                   },
                    "third_grandma":  {
                                          "id":  "third_grandma",
-                                         "name":  "四奶奶",
+                                         "name":  "三奶奶",
                                          "avatar":  ""
                                      },
                    "jin_larong":  {
@@ -2017,5 +2017,5 @@ window.MEMORIAL_DATA = {
                                   ]
                    }
                ],
-    "version":  "20261214010001"
+    "version":  "20261214010039"
 };
