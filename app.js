@@ -338,7 +338,8 @@
         const tile = document.createElement("button");
         tile.type = "button";
         tile.className = "photo-tile";
-        tile.innerHTML = `<img src="${withVersion(photo.src)}" alt="${escapeHtml(altLabel)}" loading="lazy">`;
+        const thumbUrl = withVersion(photo.thumb || photo.src);
+        tile.innerHTML = `<img src="${thumbUrl}" alt="${escapeHtml(altLabel)}" loading="lazy" decoding="async">`;
         tile.addEventListener("click", () => openLightbox(photos, idx));
         el.modalPhotosGrid.appendChild(tile);
       });
@@ -366,7 +367,22 @@
   function updateLightbox() {
     const photo = lightboxList[lightboxIndex];
     if (!photo) return;
-    el.lightboxImg.src = withVersion(photo.src);
+    const fullUrl = withVersion(photo.src);
+    const thumbUrl = photo.thumb ? withVersion(photo.thumb) : fullUrl;
+    const currentIdx = lightboxIndex;
+
+    // 先立刻展示已缓存的缩略图避免黑屏等待，后台加载完高清大图后无缝替换
+    el.lightboxImg.src = thumbUrl;
+    if (fullUrl !== thumbUrl) {
+      const hd = new Image();
+      hd.onload = () => {
+        if (lightboxIndex === currentIdx && !el.lightbox.classList.contains("hidden")) {
+          el.lightboxImg.src = fullUrl;
+        }
+      };
+      hd.src = fullUrl;
+    }
+
     el.lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxList.length}`;
     const single = lightboxList.length <= 1;
     el.lightboxPrev.classList.toggle("hidden", single);
