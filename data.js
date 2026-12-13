@@ -36,7 +36,7 @@ window.MEMORIAL_DATA = {
                                   },
                    "third_grandma":  {
                                          "id":  "third_grandma",
-                                         "name":  "三奶奶",
+                                         "name":  "四奶奶",
                                          "avatar":  ""
                                      },
                    "jin_larong":  {
@@ -158,7 +158,12 @@ window.MEMORIAL_DATA = {
                                     "id":  "cai_boyu",
                                     "name":  "蔡博宇",
                                     "avatar":  "avatars/蔡博宇.jpg"
-                                }
+                                },
+                   "luo_yi":  {
+                                  "id":  "luo_yi",
+                                  "name":  "罗艺",
+                                  "avatar":  "avatars/罗艺.jpg"
+                              }
                },
     "familyTree":  {
                        "rows":  [
@@ -309,6 +314,9 @@ window.MEMORIAL_DATA = {
                                                                              },
                                                                              {
                                                                                  "id":  "jin_wei"
+                                                                             },
+                                                                             {
+                                                                                 "id":  "luo_yi"
                                                                              }
                                                                          ]
                                                         }
@@ -374,6 +382,11 @@ window.MEMORIAL_DATA = {
                                        {
                                            "a":  "chen_xin",
                                            "b":  "liu_changling",
+                                           "style":  "solid"
+                                       },
+                                       {
+                                           "a":  "jin_wei",
+                                           "b":  "luo_yi",
                                            "style":  "solid"
                                        }
                                    ],
@@ -1375,6 +1388,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/金威/9d52ba5584d3e179a03577ab006c3742.jpg",
+                       "thumb":  "thumbs/金威/9d52ba5584d3e179a03577ab006c3742.jpg",
+                       "people":  [
+                                      "jin_wei"
+                                  ]
+                   },
+                   {
                        "src":  "photos/金威/mmexport1759671750291.jpg",
                        "thumb":  "thumbs/金威/mmexport1759671750291.jpg",
                        "people":  [
@@ -1620,6 +1640,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/罗艺/mmexport1759671750291.jpg",
+                       "thumb":  "thumbs/罗艺/mmexport1759671750291.jpg",
+                       "people":  [
+                                      "luo_yi"
+                                  ]
+                   },
+                   {
                        "src":  "photos/彭明/mmexport1797142204688.jpg",
                        "thumb":  "thumbs/彭明/mmexport1797142204688.jpg",
                        "people":  [
@@ -1699,6 +1726,13 @@ window.MEMORIAL_DATA = {
                    {
                        "src":  "photos/全家福/8401fd679f6fcc823be7ae2edea7d6f2.jpg",
                        "thumb":  "thumbs/全家福/8401fd679f6fcc823be7ae2edea7d6f2.jpg",
+                       "people":  [
+                                      "family_group"
+                                  ]
+                   },
+                   {
+                       "src":  "photos/全家福/9010928df50c999c517701db3d9ec452.jpg",
+                       "thumb":  "thumbs/全家福/9010928df50c999c517701db3d9ec452.jpg",
                        "people":  [
                                       "family_group"
                                   ]
@@ -1942,5 +1976,5 @@ window.MEMORIAL_DATA = {
                                   ]
                    }
                ],
-    "version":  "20261213211549"
+    "version":  "20261213213309"
 };
