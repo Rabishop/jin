@@ -1656,6 +1656,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/老照片/63aae3750f3ebb0b32b4584922116806.jpg",
+                       "thumb":  "thumbs/老照片/63aae3750f3ebb0b32b4584922116806.jpg",
+                       "people":  [
+                                      "old_photos"
+                                  ]
+                   },
+                   {
                        "src":  "photos/李友香/ceffaf4cdd546b3c00940e5657bdfd06.jpg",
                        "thumb":  "thumbs/李友香/ceffaf4cdd546b3c00940e5657bdfd06.jpg",
                        "people":  [
@@ -1770,13 +1777,6 @@ window.MEMORIAL_DATA = {
                    {
                        "src":  "photos/全家福/5ee8bf4bbbe8b7dd61c5c3766bb5cfbf.jpg",
                        "thumb":  "thumbs/全家福/5ee8bf4bbbe8b7dd61c5c3766bb5cfbf.jpg",
-                       "people":  [
-                                      "family_group"
-                                  ]
-                   },
-                   {
-                       "src":  "photos/全家福/6630f31f6502fe858c61cb3963a7c5a5.jpg",
-                       "thumb":  "thumbs/全家福/6630f31f6502fe858c61cb3963a7c5a5.jpg",
                        "people":  [
                                       "family_group"
                                   ]
@@ -2048,5 +2048,5 @@ window.MEMORIAL_DATA = {
                                   ]
                    }
                ],
-    "version":  "20261214010113"
+    "version":  "20261214010310"
 };

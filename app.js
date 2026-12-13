@@ -24,6 +24,7 @@
     treeZoomNormal: document.getElementById("tree-zoom-normal"),
     treeZoomFit: document.getElementById("tree-zoom-fit"),
     openFamilyPhotosBtn: document.getElementById("open-family-photos-btn"),
+    openOldPhotosBtn: document.getElementById("open-old-photos-btn"),
     footerText: document.getElementById("footer-text"),
     personModal: document.getElementById("person-modal"),
     personModalClose: document.getElementById("person-modal-close"),
@@ -321,12 +322,12 @@
     renderModalPhotos(photos, person.name);
   }
 
-  function openFamilyPhotosModal() {
-    const photos = getPhotosByPerson("family_group");
+  function openAlbumModal(groupId, title) {
+    const photos = getPhotosByPerson(groupId);
     el.modalAvatar.classList.add("hidden");
-    el.modalName.textContent = "全家福";
+    el.modalName.textContent = title;
     el.modalSub.textContent = `共 ${photos.length} 张`;
-    renderModalPhotos(photos, "全家福");
+    renderModalPhotos(photos, title);
   }
 
   function renderModalPhotos(photos, altLabel) {
@@ -425,7 +426,11 @@
   });
 
   if (el.openFamilyPhotosBtn) {
-    el.openFamilyPhotosBtn.addEventListener("click", openFamilyPhotosModal);
+    el.openFamilyPhotosBtn.addEventListener("click", () => openAlbumModal("family_group", "全家福"));
+  }
+
+  if (el.openOldPhotosBtn) {
+    el.openOldPhotosBtn.addEventListener("click", () => openAlbumModal("old_photos", "老照片"));
   }
 
   if (el.treeZoomNormal && el.treeZoomFit) {
