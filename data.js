@@ -2258,6 +2258,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/夏康砚/xiakangyan_xiaxinmeng_20261219.jpg",
+                       "thumb":  "thumbs/夏康砚/xiakangyan_xiaxinmeng_20261219.jpg",
+                       "people":  [
+                                      "xia_kangyan"
+                                  ]
+                   },
+                   {
                        "src":  "photos/夏欣萌/d0015d31d68429791a08dcee0bcd032c.jpg",
                        "thumb":  "thumbs/夏欣萌/d0015d31d68429791a08dcee0bcd032c.jpg",
                        "people":  [
@@ -2293,6 +2300,13 @@ window.MEMORIAL_DATA = {
                                   ]
                    },
                    {
+                       "src":  "photos/夏欣萌/xiakangyan_xiaxinmeng_20261219.jpg",
+                       "thumb":  "thumbs/夏欣萌/xiakangyan_xiaxinmeng_20261219.jpg",
+                       "people":  [
+                                      "xia_xinmeng"
+                                  ]
+                   },
+                   {
                        "src":  "photos/夏玉华/mmexport1797155021693.jpg",
                        "thumb":  "thumbs/夏玉华/mmexport1797155021693.jpg",
                        "people":  [
@@ -2321,5 +2335,5 @@ window.MEMORIAL_DATA = {
                                   ]
                    }
                ],
-    "version":  "20261214010555"
+    "version":  "20261219220550"
 };
